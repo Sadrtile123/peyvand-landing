@@ -1,0 +1,177 @@
+/* ============================================================
+   پرداخت‌های v8 — صفحهٔ انتخاب روش پرداخت و صفحهٔ رسید کارت‌به‌کارت
+   فقط چیدمان‌های تازه؛ رنگ‌ها، شعاع و فونت از متغیرهای base.css
+   ============================================================ */
+
+/* ---------- خلاصهٔ مبلغ ---------- */
+.pay-summary {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  padding: 16px 20px;
+  margin-block-end: 26px;
+}
+.pay-summary .pay-amount {
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 700;
+}
+.pay-summary .pay-ref {
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ---------- کارت‌های روش پرداخت (رادیو به‌شکل کارت) ---------- */
+.pay-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-block-end: 26px;
+}
+.pay-method { position: relative; display: block; }
+.pay-method input[type='radio'] {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  margin: 0; opacity: 0;
+  cursor: pointer;
+  z-index: 1; /* ورودی روی کارت می‌نشیند تا کل کارت کلیک‌پذیر باشد */
+  -webkit-appearance: none; appearance: none;
+}
+.pay-method input[type='radio']:disabled { cursor: not-allowed; }
+.pay-method-body {
+  position: relative;
+  display: grid; gap: 8px; align-content: start;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 18px 16px;
+  height: 100%;
+  transition: border-color var(--speed), background-color var(--speed), transform var(--speed);
+}
+.pay-method:hover .pay-method-body { border-color: var(--ink-3); }
+.pay-method input[type='radio']:focus-visible + .pay-method-body { box-shadow: var(--focus); }
+.pay-method input[type='radio']:checked + .pay-method-body {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-tint) 55%, var(--paper));
+}
+.pay-method input[type='radio']:checked + .pay-method-body::after {
+  content: '✓';
+  position: absolute; inset-block-start: 12px; inset-inline-start: 12px;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent); color: #FFF8F2;
+  font-size: 13px; font-weight: 700;
+}
+.pay-method-head {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  font-weight: 700; font-size: 15px;
+  padding-inline-start: 30px; /* جا برای نشان انتخاب */
+}
+.pay-method-head .icon { width: 1.25em; height: 1.25em; color: var(--accent-strong); flex: none; }
+.pay-method-desc {
+  font-size: 13px; color: var(--ink-2); line-height: 1.9;
+}
+.pay-method.is-disabled .pay-method-body { opacity: .55; }
+.pay-method.is-disabled .pay-method-head .icon { color: var(--ink-3); }
+
+/* ---------- شمارش معکوس مهلت رسید ---------- */
+.pay-timer {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  padding: 12px 16px;
+  margin-block-end: 26px;
+  font-size: 14px; font-weight: 500;
+}
+.pay-timer .icon { color: var(--accent-strong); flex: none; }
+.pay-timer-time {
+  font-size: 23px; font-weight: 700;
+  letter-spacing: .08em;
+  direction: ltr; unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.pay-timer.is-expired { border-style: solid; }
+
+/* ---------- بلوک مشخصات کارت ---------- */
+.pay-card-box {
+  display: grid; gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  padding: clamp(18px, 3vw, 26px);
+  margin-block-end: 26px;
+}
+.pay-card-meta {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  font-size: 13.5px; color: var(--ink-2);
+}
+.pay-card-meta b { color: var(--ink); font-weight: 500; }
+.pay-card-number {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.pay-card-number b {
+  font-size: clamp(20px, 3.4vw, 27px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  direction: ltr; unicode-bidi: isolate;
+}
+.pay-card-number .btn { margin-inline-start: auto; }
+@media (max-width: 640px) {
+  .pay-card-number .btn { margin-inline-start: 0; }
+}
+
+/* ---------- گام‌های کارت‌به‌کارت ---------- */
+.pay-steps { display: grid; gap: 10px; margin-block-end: 4px; }
+.pay-steps li {
+  display: flex; gap: 10px; align-items: start;
+  font-size: 14px; line-height: 1.8;
+}
+.pay-steps .icon { color: var(--sage-strong); margin-block-start: 5px; flex: none; }
+
+/* ---------- نوار وضعیت (موفق/رد/انقضا) ---------- */
+.pay-status {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--paper-2);
+  padding: 14px 16px;
+  margin-block-end: 26px;
+}
+.pay-status .icon { flex: none; }
+.pay-status.is-ok { border-color: var(--sage); background: var(--sage-tint); color: var(--sage-strong); }
+.pay-status.is-bad { border-color: var(--accent); background: var(--accent-tint); color: var(--accent-strong); }
+.pay-status .pay-status-body { flex: 1; min-width: 220px; }
+.pay-status .pay-status-body b { font-weight: 700; }
+.pay-status .pay-status-body .small { color: inherit; opacity: .85; }
+
+/* ---------------- v9: کد تخفیف + صفحهٔ اتصال به ربات ---------------- */
+.pay-discount {
+  margin-block: 14px 4px;
+  border: 1px dashed var(--line, #DAD3C6);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--paper-2, #FFFDF8);
+}
+.pay-discount summary {
+  cursor: pointer; color: var(--ink-2, #55503F);
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .9rem;
+}
+.pay-discount summary .icon { width: 1.1em; height: 1.1em; color: var(--accent-strong); }
+.pay-ref.is-ok-note { color: var(--sage, #4C6B44); }
+.pay-token-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-block-start: 6px;
+}
+.pay-token-row code {
+  font-size: .95rem; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--line, #DAD3C6); background: var(--paper, #F6F3EE);
+  user-select: all;
+}
+.tg-connect-box .pay-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.tg-connect-box .pay-steps li { display: flex; align-items: flex-start; gap: 8px; }
+.tg-connect-box .pay-steps .icon { width: 1.05em; height: 1.05em; color: var(--sage, #4C6B44); flex: none; margin-block-start: .35em; }

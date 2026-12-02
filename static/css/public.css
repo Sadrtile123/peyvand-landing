@@ -1,0 +1,545 @@
+/* ================================================================
+   صفحهٔ عمومی «پیوند» — همهٔ ظاهر از متغیرهای تم (--p-*) می‌آید.
+   کاربران هیچ CSS خامی نمی‌نویسند؛ فقط مقادیر اعتبارسنجی‌شدهٔ JSON.
+   ================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body.pf {
+  min-height: 100svh;
+  background: var(--p-bg, #161616);
+  color: var(--p-text, #F6F3EE);
+  font-family: var(--p-font, 'Vazirmatn', sans-serif);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; }
+
+/* ---------------- آیکون‌ها ----------------
+   صفحهٔ عمومی base.css را بار نمی‌کند؛ بدون این قاعدهٔ پایه، آیکون‌های SVG
+   با پرکنندهٔ پیش‌فرض مرورگر (سیاهِ توپر) و بَریده رندر می‌شوند. */
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+/* ---------------- پس‌زمینه ---------------- */
+.pf-bg-layers { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+.pf-bg-base { position: absolute; inset: 0; }
+.pf-bg-media {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+.pf-bg-overlay { position: absolute; inset: 0; }
+.pf-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------------- صفحهٔ ورود (splash) ---------------- */
+.pf-splash {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  background: var(--p-bg, #161616);
+  color: var(--p-text, #F6F3EE);
+  cursor: pointer;
+}
+.pf-splash.is-open { animation: pf-fade-out .5s ease forwards; }
+.pf-splash-inner { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 24px; }
+.pf-splash-mark .icon { width: 44px; height: 44px; opacity: .9; animation: pf-pulse 2.2s ease-in-out infinite; }
+.pf-splash-text { font-size: 1.05rem; letter-spacing: .02em; opacity: .92; }
+.pf-splash::after {
+  content: ''; grid-area: 1/1; width: 12px; height: 12px; place-self: end center 40%;
+  margin-bottom: 22vh; border-radius: 50%; background: var(--p-accent);
+  animation: pf-bounce 1.6s ease-in-out infinite;
+}
+@keyframes pf-fade-out { to { opacity: 0; visibility: hidden; } }
+@keyframes pf-pulse { 50% { transform: scale(1.12); opacity: .6; } }
+@keyframes pf-bounce { 50% { transform: translateY(10px); } }
+
+/* ---------------- چیدمان ---------------- */
+.pf-wrap {
+  display: flex; justify-content: var(--_align, center);
+  padding: clamp(20px, 4vw, 44px) 16px 90px;
+}
+.pf-stack {
+  width: min(var(--p-width, 460px), 100%);
+  display: flex; flex-direction: column;
+  gap: var(--p-gap, 18px);
+}
+.pf-align-start .pf-wrap { --_align: flex-start; }
+
+/* ---------------- کارت معرفی ---------------- */
+.pf-card {
+  --card-bg: var(--p-card-bg, rgba(31,31,31,1));
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(var(--p-card-blur, 0px));
+  backdrop-filter: blur(var(--p-card-blur, 0px));
+  border-radius: var(--p-radius, 18px);
+  padding: 26px 22px 22px;
+  text-align: center;
+  box-shadow: var(--p-glow, none);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: pf-in-up .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.pf-shadow-soft .pf-card { box-shadow: 0 10px 34px rgba(0,0,0,.28); }
+.pf-shadow-strong .pf-card { box-shadow: 0 18px 60px rgba(0,0,0,.5); }
+.pf-shadow-none .pf-card { box-shadow: none; }
+.pf-border-solid .pf-card { border: 1px solid color-mix(in srgb, var(--p-text) 22%, transparent); }
+.pf-border-dashed .pf-card { border: 1.5px dashed color-mix(in srgb, var(--p-text) 32%, transparent); }
+.pf-card[style] { }
+
+/* ورود تدریجی عناصر */
+@keyframes pf-in-up { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------------- تصویر پروفایل ---------------- */
+.pf-avatar-wrap { margin-inline: auto; width: 96px; }
+.pf-avatar {
+  width: 96px; height: 96px; display: grid; place-items: center;
+  object-fit: cover; font-size: 2.2rem;
+  background: color-mix(in srgb, var(--p-accent) 30%, var(--p-bg));
+  color: var(--p-text);
+}
+.pf-av-circle .pf-avatar { border-radius: 50%; }
+.pf-av-squircle .pf-avatar { border-radius: 30%; }
+.pf-av-square .pf-avatar { border-radius: 6px; }
+.pf-avf-ring .pf-avatar-wrap { padding: 3px; border: 2px solid var(--p-accent); border-radius: 999px; }
+.pf-avf-double .pf-avatar-wrap { padding: 4px; border: 3px double var(--p-accent); border-radius: 999px; }
+.pf-avf-ring.pf-av-square .pf-avatar-wrap,
+.pf-avf-double.pf-av-square .pf-avatar-wrap { border-radius: 12px; }
+.pf-av-glow .pf-avatar { box-shadow: 0 0 0 3px var(--p-bg), 0 0 22px var(--p-accent); }
+
+/* ---------------- چیدمان سرصفحه و جای تصویر پروفایل ---------------- */
+.pf-head { display: grid; gap: 0; justify-items: center; text-align: center; }
+.pf-head-text { display: grid; justify-items: inherit; text-align: inherit; }
+
+/* تصویر در ابتدای خط (سمت راست در RTL) */
+.p-avpos-start .pf-head {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 18px;
+  text-align: start;
+}
+.p-avpos-start .pf-avatar-wrap { margin-inline: 0; width: 82px; }
+.p-avpos-start .pf-head-text { justify-items: start; }
+.p-avpos-start .pf-badges { justify-content: flex-start; }
+.p-avpos-start .pf-bio { margin-inline: 0; }
+.p-avpos-start .pf-loc, .p-avpos-start .pf-pinned { justify-content: flex-start; }
+
+/* تصویر در انتهای خط (سمت چپ در RTL) */
+.p-avpos-end .pf-head {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 18px;
+  text-align: end;
+}
+.p-avpos-end .pf-head-text { order: 1; justify-items: end; }
+.p-avpos-end .pf-avatar-wrap { order: 2; margin-inline: 0; width: 82px; }
+.p-avpos-end .pf-badges { justify-content: flex-end; }
+.p-avpos-end .pf-bio { margin-inline: 0; }
+.p-avpos-end .pf-loc, .p-avpos-end .pf-pinned { justify-content: flex-end; }
+
+/* تصویر بزرگ قهرمان — بالای صفحه */
+.p-avpos-hero .pf-avatar-wrap { width: 128px; margin-block-end: 4px; }
+.p-avpos-hero .pf-avatar { width: 128px; height: 128px; font-size: 3.1rem; }
+.p-avpos-hero .pf-name { font-size: calc(var(--p-name-size, 30px) * 1.15); }
+
+/* در صفحات باریک موبایل، چیدمان کناری به بالایی برمی‌گردد */
+@media (max-width: 480px) {
+  .p-avpos-start .pf-head, .p-avpos-end .pf-head {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .p-avpos-start .pf-head-text, .p-avpos-end .pf-head-text { justify-items: center; text-align: center; }
+  .p-avpos-start .pf-avatar-wrap, .p-avpos-end .pf-avatar-wrap {
+    order: 0; margin-inline: auto; width: 96px;
+  }
+  .p-avpos-end .pf-avatar-wrap { order: 0; }
+  .p-avpos-start .pf-badges, .p-avpos-end .pf-badges { justify-content: center; }
+  .p-avpos-start .pf-bio, .p-avpos-end .pf-bio { margin-inline: auto; }
+  .p-avpos-start .pf-loc, .p-avpos-end .pf-loc,
+  .p-avpos-start .pf-pinned, .p-avpos-end .pf-pinned { justify-content: center; }
+}
+
+/* ---------------- نام و نشان‌ها ---------------- */
+.pf-name {
+  margin: 14px 0 2px;
+  font-size: var(--p-name-size, 30px);
+  font-weight: 700;
+  letter-spacing: var(--p-tracking, 0);
+  line-height: 1.4;
+}
+.pf-fx-glow .pf-name { text-shadow: 0 0 18px color-mix(in srgb, var(--p-accent) 80%, transparent); }
+.pf-fx-shimmer .pf-name {
+  background: linear-gradient(100deg, var(--p-text) 20%, var(--p-accent) 45%, var(--p-text) 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: pf-shimmer 3.4s linear infinite;
+}
+@keyframes pf-shimmer { to { background-position: -220% 0; } }
+.pf-fx-shift .pf-name { animation: pf-hue 7s linear infinite; }
+@keyframes pf-hue { 50% { filter: hue-rotate(50deg) saturate(1.4); } }
+
+.pf-badges { display: flex; gap: 7px; justify-content: center; margin-top: 8px; }
+.pf-badge { display: inline-grid; place-items: center; }
+.pf-badge .icon { width: 19px; height: 19px; }
+
+.pf-bio { margin: 10px auto 0; max-width: 40ch; color: var(--p-muted); font-size: var(--p-bio-size, 15px); white-space: pre-line; }
+.pf-bio .pf-tw-caret { border-inline-start: 2px solid var(--p-accent); margin-inline-start: 2px; animation: pf-caret 1s steps(1) infinite; }
+@keyframes pf-caret { 50% { opacity: 0; } }
+
+.pf-loc { display: flex; align-items: center; gap: 6px; justify-content: center; margin: 10px 0 0; color: var(--p-muted); font-size: .88rem; }
+.pf-loc .icon { width: 15px; height: 15px; }
+
+.pf-pinned {
+  display: flex; gap: 8px; align-items: start; text-align: start;
+  margin-top: 14px; padding: 10px 12px;
+  border: 1px dashed color-mix(in srgb, var(--p-accent) 55%, transparent);
+  border-radius: 10px; font-size: .9rem; color: var(--p-text);
+}
+.pf-pinned .icon { width: 15px; height: 15px; flex: none; margin-top: 5px; }
+
+/* ---------------- دکمه‌های لینک ---------------- */
+.pf-links { display: grid; gap: 10px; }
+.pf-btn {
+  --btn-bg: var(--p-accent);
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px;
+  border-radius: var(--p-btn-radius, 14px);
+  font-size: .98rem; font-weight: 500;
+  text-decoration: none;
+  color: var(--p-btn-text, var(--p-bg));
+  background: var(--p-btn-color, var(--btn-bg));
+  border: 1px solid transparent;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.pf-btn .icon { width: 20px; height: 20px; flex: none; }
+/* رنگ دلخواه آیکون‌ها (استودیو → رنگ‌ها) — خالی = همراه متن دکمه */
+.pf-link-icon, .pf-link-arrow { color: var(--p-icon-color, inherit); }
+.pf-link-title { flex: 1; text-align: center; padding-inline-start: 30px; }
+.pf-link-arrow { opacity: 0; transform: translateX(-4px); transition: .18s ease; }
+.pf-btn:hover .pf-link-arrow, .pf-btn:focus-visible .pf-link-arrow { opacity: .8; transform: none; }
+.pf-btn:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+
+/* استایل‌های دکمه */
+.p-btn-outline .pf-link, .pf-btn-outline {
+  background: transparent; color: var(--p-text);
+  border-color: color-mix(in srgb, var(--p-accent) 70%, transparent);
+}
+.p-btn-outline .pf-link:hover, .pf-btn-outline:hover { background: color-mix(in srgb, var(--p-accent) 14%, transparent); }
+
+.p-btn-glass .pf-link, .pf-btn-glass {
+  /* شیشه‌ای همیشه دیده می‌شود: رنگ‌گیری هم از متن و هم از زمینهٔ تم؛
+     روی ویدیو/تصویر روشن یا تیره لبه و بدنهٔ دکمه گم نمی‌شود */
+  background: color-mix(in srgb, var(--p-text) 12%,
+                color-mix(in srgb, var(--p-bg) 30%, transparent));
+  color: var(--p-text);
+  border-color: color-mix(in srgb, var(--p-text) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.p-btn-glass .pf-link:hover, .pf-btn-glass:hover { background: color-mix(in srgb, var(--p-text) 20%, color-mix(in srgb, var(--p-bg) 34%, transparent)); }
+
+/* جلای براق (Glossy) — لایهٔ شیشه‌ای روی هر استایل دکمه؛
+   در استودیو قابل خاموش‌کردن است وقتی روی پس‌زمینهٔ روشن دیده نمی‌شود */
+.p-btn-gloss .pf-link {
+  background-image: linear-gradient(165deg,
+    rgba(255,255,255,.34), rgba(255,255,255,.08) 42%, rgba(0,0,0,.16));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.40),
+              inset 0 -2px 6px rgba(0,0,0,.15),
+              0 6px 18px rgba(0,0,0,.22);
+}
+.p-btn-gloss.p-btn-glass .pf-link {
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+
+.p-btn-minimal .pf-link, .pf-btn-minimal {
+  background: transparent; color: var(--p-text); padding-inline: 6px;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--p-accent) 60%, transparent);
+  border-radius: 4px;
+}
+.p-btn-pill .pf-link, .pf-btn-pill { border-radius: 999px; }
+.p-btn-sharp .pf-link, .pf-btn-sharp { border-radius: 0; }
+
+/* هاور */
+.p-hover-lift .pf-btn:hover { transform: translateY(-3px); }
+.p-hover-glow .pf-btn:hover { box-shadow: 0 6px 24px color-mix(in srgb, var(--p-accent) 60%, transparent); }
+.p-hover-slide .pf-btn:hover { padding-inline-start: 24px; }
+
+/* لینک ویژه */
+.pf-featured { padding: 18px 16px; font-size: 1.06rem; font-weight: 700; border-width: 2px; }
+
+/* ---------------- شبکه‌های اجتماعی ---------------- */
+.pf-socials { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.pf-social {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 50%;
+  color: var(--p-icon-color, var(--p-text));
+  background: color-mix(in srgb, var(--p-text) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-text) 16%, transparent);
+  transition: .18s ease;
+  text-decoration: none;
+}
+.pf-social .icon { width: 19px; height: 19px; }
+.pf-social:hover { color: var(--p-bg); background: var(--p-accent); border-color: var(--p-accent); transform: translateY(-2px); }
+
+/* ---------------- ویدیوی جاسازی‌شده ---------------- */
+.pf-embed { border-radius: var(--p-radius, 18px); overflow: hidden; aspect-ratio: 16/9; background: #000; }
+.pf-embed iframe { width: 100%; height: 100%; border: 0; }
+
+/* ---------------- دکمه‌های اقدام ---------------- */
+.pf-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.pf-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 15px; border-radius: 999px;
+  color: var(--p-text); background: color-mix(in srgb, var(--p-text) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-text) 20%, transparent);
+  font-size: .88rem; cursor: pointer; text-decoration: none;
+  font-family: inherit; transition: .18s ease;
+}
+.pf-chip .icon { width: 15px; height: 15px; }
+.pf-chip:hover { background: color-mix(in srgb, var(--p-accent) 20%, transparent); }
+
+/* ---------------- پانویس ---------------- */
+.pf-meta { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--p-muted); font-size: .8rem; }
+.pf-views { display: inline-flex; gap: 5px; align-items: center; }
+.pf-views .icon { width: 14px; height: 14px; }
+.pf-report { color: var(--p-muted); text-decoration: none; }
+.pf-report:hover { text-decoration: underline; }
+.pf-brand { color: var(--p-muted); text-decoration: none; opacity: .85; }
+.pf-brand:hover { opacity: 1; }
+.pf-brand em { color: var(--p-accent); font-style: normal; }
+
+/* ---------------- پخش‌کنندهٔ موسیقی — سبک اسپاتیفای ---------------- */
+.pf-player {
+  position: fixed; inset-inline: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center; gap: 12px;
+  max-width: 520px; margin-inline: auto;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--p-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid color-mix(in srgb, var(--p-text) 15%, transparent);
+  color: var(--p-text); font-size: .85rem;
+  box-shadow: 0 12px 34px rgba(0,0,0,.35);
+}
+
+/* جلد/دیسک — وقتی پخش می‌شود آرام می‌چرخد */
+.pfp-art { position: relative; width: 46px; height: 46px; }
+.pfp-disc {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at center, var(--p-bg) 0 7%, transparent 7%),
+    conic-gradient(from 120deg,
+      color-mix(in srgb, var(--p-accent) 90%, #000),
+      color-mix(in srgb, var(--p-accent) 45%, #111),
+      color-mix(in srgb, var(--p-accent) 80%, #000));
+  color: var(--p-bg);
+  border: 1px solid color-mix(in srgb, var(--p-text) 22%, transparent);
+  box-shadow: 0 3px 10px rgba(0,0,0,.28);
+}
+.pfp-disc .icon { width: 17px; height: 17px; opacity: .92; }
+.pf-player.playing .pfp-disc { animation: pfp-spin 9s linear infinite; }
+@keyframes pfp-spin { to { transform: rotate(360deg); } }
+
+/* نوار اکولایزر کوچک روی جلد، فقط هنگام پخش */
+.pfp-eq {
+  position: absolute; inset-inline-end: -5px; bottom: -5px;
+  display: none; align-items: flex-end; gap: 2px;
+  height: 16px; padding: 3px 4px;
+  border-radius: 6px; background: var(--p-accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.pf-player.playing .pfp-eq { display: flex; }
+.pfp-eq i { width: 2.5px; height: 5px; border-radius: 2px; background: var(--p-bg); animation: pfp-eq .8s ease-in-out infinite; }
+.pfp-eq i:nth-child(2) { animation-delay: .22s; }
+.pfp-eq i:nth-child(3) { animation-delay: .44s; }
+@keyframes pfp-eq { 0%, 100% { height: 4px; } 50% { height: 11px; } }
+
+/* عنوان + نوار پیشرفت با زمان */
+.pfp-info { display: grid; gap: 5px; min-width: 0; }
+.pfp-title {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-weight: 600; font-size: .88rem; line-height: 1.4;
+}
+.pfp-seek { display: flex; align-items: center; gap: 8px; direction: ltr; }
+.pfp-time { font-size: .68rem; color: var(--p-muted); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; }
+.pfp-bar {
+  --_h: 4px;
+  flex: 1; height: 16px; display: flex; align-items: center;
+  cursor: pointer; touch-action: none; border-radius: 99px;
+}
+.pfp-bar:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.pfp-track {
+  position: relative; width: 100%; height: var(--_h);
+  border-radius: 99px; overflow: hidden;
+  background: color-mix(in srgb, var(--p-text) 24%, transparent);
+  transition: height .12s ease;
+}
+.pfp-bar:hover .pfp-track, .pfp-bar:focus-visible .pfp-track { --_h: 6px; }
+.pfp-fill {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0%;
+  border-radius: 99px; background: var(--p-accent);
+}
+
+/* دکمهٔ پخش/توقف — درشت و کاملاً پیدا */
+.pfp-toggle {
+  display: grid; place-items: center; width: 48px; height: 48px; flex: none;
+  border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--p-accent); color: var(--p-bg);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--p-accent) 55%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--p-text) 20%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pfp-toggle:hover { transform: scale(1.07); }
+.pfp-toggle:active { transform: scale(.93); }
+.pfp-toggle:focus-visible { outline: 2px solid var(--p-text); outline-offset: 3px; }
+.pfp-toggle .icon { width: 20px; height: 20px; }
+.pfp-play .icon { width: 22px; height: 22px; translate: 1px 0; fill: currentColor; }
+.pfp-play, .pfp-pause { display: none; }
+.pf-player.playing .pfp-pause { display: block; }
+.pf-player:not(.playing) .pfp-play { display: block; }
+
+/* بلندی صدا */
+.pfp-vol-wrap { display: flex; align-items: center; gap: 6px; }
+.pfp-vol .icon { width: 16px; height: 16px; opacity: .85; }
+#pfp-range { width: 78px; accent-color: var(--p-accent); cursor: pointer; }
+
+@media (pointer: coarse) {
+  .pfp-toggle { width: 54px; height: 54px; }
+  .pfp-art, .pfp-disc { width: 50px; height: 50px; }
+  #pfp-range { width: 88px; }
+}
+@media (max-width: 430px) {
+  .pf-player { inset-inline: 10px; gap: 10px; padding: 9px 11px; }
+  .pfp-vol-wrap { display: none; }   /* جا برای دکمهٔ درشت پخش */
+}
+@media (max-width: 380px) {
+  .pfp-art, .pfp-disc { width: 42px; height: 42px; }
+  .pfp-toggle { width: 50px; height: 50px; }
+  .pfp-title { font-size: .8rem; }
+}
+
+/* آیکون شخصی در دکمهٔ لینک */
+.pf-link-icon img { width: 20px; height: 20px; object-fit: contain; display: block; }
+
+/* ---------------- مودال اشتراک‌گذاری ---------------- */
+.pf-modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(8,6,4,.6);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.pf-modal[hidden] { display: none; }
+.pf-modal-card {
+  position: relative; background: var(--p-bg); color: var(--p-text);
+  border: 1px solid color-mix(in srgb, var(--p-text) 18%, transparent);
+  border-radius: 18px; padding: 26px 24px 20px;
+  display: grid; gap: 14px; justify-items: center;
+  animation: pf-in-up .3s ease both; max-width: 340px; width: 100%;
+}
+.pf-modal-close {
+  position: absolute; inset-inline-end: 10px; inset-block-start: 10px;
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid color-mix(in srgb, var(--p-text) 20%, transparent);
+  background: transparent; color: var(--p-text); cursor: pointer;
+}
+.pf-modal-close .icon { width: 14px; height: 14px; }
+.pf-modal-title { margin: 0; font-size: 1.05rem; }
+.pf-qr { background: #F6F3EE; padding: 10px; border-radius: 12px; line-height: 0; }
+.pf-share-url { direction: ltr; font-size: .82rem; color: var(--p-muted); unicode-bidi: plaintext; }
+.pf-share-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------------- نشانگر سفارشی صفحهٔ عمومی ---------------- */
+/* فقط وقتی JS هم واقعاً نشانگر می‌کشد، نشانگر سیستم پنهان می‌شود:
+   با prefers-reduced-motion اسکریپت نشانگر نمی‌سازد؛ پس CSS هم نباید
+   نشانگر سیستم را حذف کند وگرنه نشانگر کاملاً نامرئی می‌شود. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pf-cur-dot, .pf-cur-ring, .pf-cur-accent, .pf-cur-image { cursor: none; }
+  .pf-cur-dot a, .pf-cur-ring a, .pf-cur-accent a, .pf-cur-image a,
+  .pf-cur-dot button, .pf-cur-ring button, .pf-cur-accent button, .pf-cur-image button { cursor: none; }
+  .pf-cur-dot input, .pf-cur-ring input, .pf-cur-accent input, .pf-cur-image input,
+  .pf-cur-dot textarea, .pf-cur-ring textarea, .pf-cur-accent textarea, .pf-cur-image textarea { cursor: auto; }
+  .pf-cursor {
+    position: fixed; z-index: 90; pointer-events: none; top: 0; left: 0;
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    border-radius: 50%; background: var(--p-cursor-color, var(--p-accent));
+  }
+  .pf-cursor-ring {
+    position: fixed; z-index: 90; pointer-events: none; top: 0; left: 0;
+    --crs: var(--p-cursor-size, 30px);
+    width: var(--crs); height: var(--crs);
+    margin: calc(var(--crs) / -2) 0 0 calc(var(--crs) / -2);
+    border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--p-cursor-color, var(--p-accent)) 80%, transparent);
+    transition: width .15s ease, height .15s ease, margin .15s ease, opacity .15s ease;
+  }
+  .pf-cursor-ring.big {
+    width: calc(var(--p-cursor-size, 30px) * 1.5); height: calc(var(--p-cursor-size, 30px) * 1.5);
+    margin: calc(var(--p-cursor-size, 30px) * -.75) 0 0 calc(var(--p-cursor-size, 30px) * -.75);
+  }
+  .pf-cur-dot .pf-cursor-ring { display: none; }
+  .pf-cur-ring .pf-cursor { display: none; }
+  .pf-cur-accent .pf-cursor {
+    width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-cursor-color, var(--p-accent)) 35%, transparent);
+  }
+  .pf-cur-image .pf-cursor, .pf-cur-image .pf-cursor-ring {
+    background: var(--p-cursor-img) center / contain no-repeat;
+    width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 0; border-radius: 0;
+  }
+}
+
+/* ---------------- صفحهٔ تعلیق ---------------- */
+.pf-suspended { display: grid; place-items: center; min-height: 100svh; padding: 24px; text-align: center; }
+.pf-suspended-box { max-width: 420px; display: grid; gap: 10px; border: 1px solid #d8d2c4; background: #FFFDF8; color: #161616; padding: 28px; border-radius: 16px; }
+.pf-suspended h1 { margin: 0; font-size: 1.2rem; }
+.pf-suspended .pf-btn { justify-content: center; background: #E4572E; color: #fff; text-decoration: none; }
+
+/* ---------------- کاهش حرکت ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pf *, .pf *::before, .pf *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------------- موبایل ---------------- */
+@media (max-width: 480px) {
+  .pf-wrap { padding-inline: 12px; }
+  .pf-card { padding: 22px 16px 18px; }
+  .pf-featured { padding: 16px 14px; }
+  .pf-link-title { padding-inline-start: 26px; font-size: .94rem; }
+  .pf-btn .icon, .pf-link-icon img { width: 18px; height: 18px; }
+  .pf-name { word-break: break-word; }
+  .pf-modal-card { padding: 22px 16px 18px; }
+}
+
+/* ---------------- مُهر تأیید و شمارهٔ کارت (استعارهٔ چاپ) ---------------- */
+/* خودکفا — صفحهٔ عمومی base.css را بار نمی‌کند */
+.pf-stamp {
+  display: inline-block;
+  transform: rotate(-6deg);
+  border: 2px solid var(--p-text, #F6F3EE);
+  border-radius: 6px;
+  padding: 3px 11px;
+  font-size: 12px; font-weight: 700; letter-spacing: .05em;
+  color: var(--p-text, #F6F3EE);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 3px,
+      color-mix(in srgb, var(--p-text, #F6F3EE) 4%, transparent) 3px 4px);
+  margin-block: 2px 10px;
+  line-height: 1.7;
+}
+.pf-serial {
+  display: inline-flex; gap: 5px; align-items: center;
+  direction: ltr; unicode-bidi: isolate;
+}
+.pf-serial .icon { width: 13px; height: 13px; }

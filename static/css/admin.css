@@ -1,0 +1,92 @@
+/* پنل مدیریت جنگو — هماهنگ با هویت پیوند (فارسی، راست‌چین خودکار) */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700; font-display: swap;
+}
+
+html[data-theme='light'], :root {
+  --pv-ink: #161616;
+  --pv-paper: #F6F3EE;
+  --pv-accent: #E4572E;
+  --pv-sage: #7C8F7A;
+}
+
+body, #header, .dashboard #content, .module, .button, input, select, textarea,
+.breadcrumbs, .paginator, .object-tools a:link, .object-tools a:visited {
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif !important;
+}
+
+#header {
+  background: var(--pv-ink) !important;
+  color: var(--pv-paper) !important;
+}
+#header a:link, #header a:visited, #branding h1 a:link, #branding h1 a:visited { color: var(--pv-paper) !important; }
+#branding h1 { font-weight: 700; }
+
+#user-tools a { border-radius: 4px; }
+
+/* رنگ لینک‌ها و دکمه‌ها */
+a:link, a:visited { color: #8a4a2b; }
+a:hover { color: var(--pv-accent); }
+.module h2, .module caption, .inline-group h2, .selector-chosen h2 {
+  background: var(--pv-ink) !important;
+  color: var(--pv-paper) !important;
+  font-weight: 500;
+  border-radius: 4px 4px 0 0;
+}
+.button, input[type='submit'], input[type='button'], .submit-row input, .object-tools a:link, .object-tools a:visited {
+  background: var(--pv-ink) !important;
+  color: var(--pv-paper) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-weight: 500;
+}
+.button:hover, input[type='submit']:hover, .submit-row input:hover, .object-tools a:hover {
+  background: var(--pv-accent) !important;
+  color: #FFF8F2 !important;
+}
+.button.default, .submit-row input.default { background: var(--pv-accent) !important; }
+
+/* جدول‌ها */
+#changelist table thead th, #changelist table tbody td, #changelist table tbody th {
+  border-color: #DAD3C6 !important;
+}
+#changelist .results {
+  border-color: #DAD3C6 !important;
+  border-radius: 8px;
+}
+#changelist table thead th {
+  background: #EFEAE1 !important;
+}
+#changelist tbody tr:hover { background: #F6F3EE !important; }
+
+/* فیلد جست‌وجو */
+#toolbar, #changelist-search {
+  border-color: #DAD3C6 !important;
+}
+#changelist-search:focus { border-color: var(--pv-accent) !important; }
+
+/* برچسب وضعیت و متادیتا */
+.viewlink, .addlink, .changelink { color: #8a4a2b !important; }
+.selector-chosen h2 { border-radius: 4px; }
+
+/* پاکت پیام‌ها */
+.messagelist li { border-radius: 6px; }
+.messagelist .success { background: #E9EDE7 !important; color: #44503F !important; border-color: var(--pv-sage) !important; }
+.messagelist .error, .messagelist .warning { background: #F7E5DC !important; color: #B5431C !important; border-color: var(--pv-accent) !important; }
+
+/* ورود مدیریت */
+.login #header { border-radius: 8px 8px 0 0; }
+.login #content { border-radius: 0 0 8px 8px; }

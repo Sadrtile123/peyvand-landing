@@ -1,0 +1,37 @@
+/* ------------------------------------------------------------------ */
+/* فونت‌های خودمیزبان «پیوند» — ۱۲ خانوادهٔ فارسی، بدون هیچ درخواست بیرونی */
+/* Latin glyphs fall back to Vazirmatn (bundled with full Latin set). */
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/Vazirmatn-Regular.woff2') format('woff2')}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/Vazirmatn-Medium.woff2') format('woff2')}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/Vazirmatn-Bold.woff2') format('woff2')}
+
+@font-face{font-family:'Markazi';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/markazi-text-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Markazi';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/markazi-text-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/lalezar-arabic-400-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Mirza';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/mirza-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Mirza';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/mirza-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'NotoNaskh';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'NotoNaskh';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/amiri-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/amiri-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Scheherazade';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/scheherazade-new-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Scheherazade';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/scheherazade-new-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Lateef';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/lateef-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Lateef';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/lateef-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Gulzar';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/gulzar-arabic-400-normal.woff2') format('woff2')}
+
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/cairo-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/cairo-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'ElMessiri';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/el-messiri-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'ElMessiri';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/el-messiri-arabic-700-normal.woff2') format('woff2')}
+
+@font-face{font-family:'ReemKufi';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/reem-kufi-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'ReemKufi';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/reem-kufi-arabic-700-normal.woff2') format('woff2')}

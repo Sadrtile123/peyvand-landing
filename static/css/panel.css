@@ -1,0 +1,262 @@
+/* پنل مدیریت پیوند — رابط فارسی تمیز و کم‌حرف.
+   همان خانوادهٔ رنگی سایت (کاغذی + جوهرى + نارنجی تأکید) با چیدمان سایدبار ثابت. */
+
+.pn {
+  --pp-paper: #FBF8F2;
+  --pp-paper-2: #F3EEE4;
+  --pp-ink: #161616;
+  --pp-ink-2: #55503F;
+  --pp-ink-3: #8A8271;
+  --pp-line: #E4DDD0;
+  --pp-line-strong: #CFC5B2;
+  --pp-accent: #E4572E;
+  --pp-accent-strong: #B93E1B;
+  --pp-accent-tint: #FBEAE2;
+  --pp-sage: #7C8F7A;
+  --pp-sage-strong: #55704F;
+  --pp-sage-tint: #EDF1EC;
+  --pp-radius: 14px;
+  --pp-radius-s: 9px;
+  --pp-speed: .16s ease;
+  background: var(--pp-paper);
+  color: var(--pp-ink);
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  line-height: 1.75;
+}
+@media (prefers-color-scheme: dark) {
+  .pn {
+    --pp-paper: #141412;
+    --pp-paper-2: #1C1B18;
+    --pp-ink: #F1ECE2;
+    --pp-ink-2: #B5AF9F;
+    --pp-ink-3: #7E786A;
+    --pp-line: #2A2823;
+    --pp-line-strong: #3B382F;
+    --pp-accent-tint: #3A2118;
+    --pp-sage-tint: #1D261C;
+  }
+}
+
+.pn * { box-sizing: border-box; }
+.pn-shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100svh; }
+
+/* ---------- سایدبار ---------- */
+.pn-side {
+  border-inline-end: 1px solid var(--pp-line);
+  padding: 22px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  position: sticky; top: 0; height: 100svh;
+  overflow-y: auto; scrollbar-width: thin;
+}
+.pn-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 16px; color: inherit; text-decoration: none;
+  padding: 6px 12px 16px;
+}
+.pn-brand .icon { width: 22px; height: 22px; color: var(--pp-accent); }
+.pn-nav { display: grid; gap: 2px; }
+.pn-nav-label { font-size: 11px; color: var(--pp-ink-3); padding: 12px 12px 4px; }
+.pn-nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--pp-radius-s);
+  color: var(--pp-ink-2); text-decoration: none; font-size: 14px;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: color var(--pp-speed), background-color var(--pp-speed), border-color var(--pp-speed);
+}
+.pn-nav a .icon { width: 17px; height: 17px; flex: none; }
+.pn-nav a:hover { color: var(--pp-ink); background: var(--pp-paper-2); }
+.pn-nav a.active { color: var(--pp-ink); font-weight: 600; background: var(--pp-paper-2); border-color: var(--pp-line); }
+.pn-nav a.active .icon { color: var(--pp-accent); }
+.pn-badge {
+  margin-inline-start: auto; font-size: 11px; font-weight: 700;
+  background: var(--pp-accent); color: #FFF8F2;
+  border-radius: 999px; padding: 0 8px; line-height: 1.7;
+}
+.pn-side-foot { margin-block-start: auto; display: grid; gap: 4px; padding-top: 14px; border-block-start: 1px solid var(--pp-line); }
+.pn-me, .pn-out {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13px; color: var(--pp-ink-2); text-decoration: none;
+  padding: 8px 12px; border-radius: var(--pp-radius-s);
+}
+.pn-me:hover, .pn-out:hover { background: var(--pp-paper-2); color: var(--pp-ink); }
+.pn-me .icon, .pn-out .icon { width: 15px; height: 15px; }
+
+/* ---------- بدنه ---------- */
+.pn-main { padding: clamp(20px, 3vw, 42px); max-width: 1100px; width: 100%; }
+.pn-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-block-end: 26px; }
+.pn-head h1 { font-size: clamp(20px, 2.6vw, 26px); margin: 0; }
+.pn-head .sub { font-size: 13.5px; color: var(--pp-ink-2); margin-block-start: 4px; max-width: 60ch; }
+
+.pn-banner {
+  border: 1px solid var(--pp-line); border-radius: var(--pp-radius-s);
+  background: var(--pp-paper-2); padding: 10px 14px; margin-block-end: 12px;
+  font-size: 13.5px;
+}
+.pn-banner.success { border-color: var(--pp-sage); background: var(--pp-sage-tint); color: var(--pp-sage-strong); }
+.pn-banner.error { border-color: var(--pp-accent); background: var(--pp-accent-tint); color: var(--pp-accent-strong); }
+
+/* ---------- KPI ---------- */
+.pn-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-block-end: 30px; }
+.pn-kpi {
+  border: 1px solid var(--pp-line); border-radius: var(--pp-radius-s);
+  background: var(--pp-paper-2); padding: 13px 15px;
+}
+.pn-kpi b { display: block; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; }
+.pn-kpi span { font-size: 12px; color: var(--pp-ink-2); }
+.pn-kpi.accent { border-inline-start: 3px solid var(--pp-accent); }
+.pn-kpi.sage { border-inline-start: 3px solid var(--pp-sage); }
+
+/* ---------- نمودار ---------- */
+.pn-chart { display: flex; align-items: end; gap: 4px; height: 130px; border-block-end: 1px solid var(--pp-line-strong); padding-block-end: 6px; }
+.pn-chart .bar { flex: 1; display: grid; gap: 3px; justify-items: center; align-content: end; height: 100%; }
+.pn-chart .bar i { display: block; width: 100%; max-width: 26px; background: var(--pp-sage); border-radius: 4px 4px 0 0; min-height: 2px; }
+.pn-chart .bar i.views { background: var(--pp-line-strong); }
+.pn-chart .bar b { font-size: 9px; color: var(--pp-ink-3); font-weight: 400; direction: ltr; }
+
+/* ---------- جدول ---------- */
+.pn-card { border: 1px solid var(--pp-line); border-radius: var(--pp-radius); background: var(--pp-paper); overflow: hidden; margin-block-end: 26px; }
+.pn-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 13px 18px; border-block-end: 1px solid var(--pp-line); }
+.pn-card-head h2 { font-size: 14.5px; margin: 0; flex: 1; min-width: 130px; }
+.pn-card-body { padding: 6px 18px 16px; }
+.pn-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pn-table th { text-align: start; font-size: 11.5px; font-weight: 600; color: var(--pp-ink-3); padding: 11px 8px 9px; border-block-end: 1px solid var(--pp-line); white-space: nowrap; }
+.pn-table td { padding: 11px 8px; border-block-end: 1px solid var(--pp-line); vertical-align: top; }
+.pn-table tr:last-child td { border-block-end: 0; }
+.pn-table .num { direction: ltr; unicode-bidi: isolate; }
+.pn-table a { color: var(--pp-sage-strong); text-decoration: none; border-block-end: 1px dotted currentColor; }
+.pn-table a:hover { color: var(--pp-ink); }
+
+/* ---------- نشان‌ها ---------- */
+.pn-tag { display: inline-block; font-size: 11px; border: 1px solid var(--pp-line-strong); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.pn-tag.ok { color: var(--pp-sage-strong); border-color: var(--pp-sage); background: var(--pp-sage-tint); }
+.pn-tag.warn { color: var(--pp-accent-strong); border-color: var(--pp-accent); background: var(--pp-accent-tint); }
+.pn-tag.mute { color: var(--pp-ink-3); }
+
+/* ---------- دکمه‌ها و فرم‌ها ---------- */
+.pn .btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: var(--pp-radius-s); border: 1px solid var(--pp-line-strong);
+  background: var(--pp-paper); color: var(--pp-ink);
+  font: inherit; font-size: 13.5px; padding: 8px 15px; cursor: pointer; text-decoration: none;
+  transition: border-color var(--pp-speed), background-color var(--pp-speed), color var(--pp-speed), transform var(--pp-speed);
+}
+.pn .btn:hover { border-color: var(--pp-ink); transform: translateY(-1px); }
+.pn .btn .icon { width: 15px; height: 15px; }
+.pn .btn-primary { background: var(--pp-ink); color: var(--pp-paper); border-color: var(--pp-ink); }
+.pn .btn-primary:hover { background: #000; }
+.pn .btn-accent { background: var(--pp-accent); color: #FFF8F2; border-color: var(--pp-accent); }
+.pn .btn-accent:hover { background: var(--pp-accent-strong); }
+.pn .btn-sm { padding: 5px 11px; font-size: 12.5px; }
+.pn .input, .pn select, .pn textarea {
+  font: inherit; font-size: 14px;
+  border: 1px solid var(--pp-line-strong); border-radius: var(--pp-radius-s);
+  background: var(--pp-paper); color: var(--pp-ink);
+  padding: 8px 12px; max-width: 100%;
+}
+.pn .input:focus-visible, .pn select:focus-visible, .pn textarea:focus-visible { outline: 2px solid var(--pp-accent); outline-offset: 1px; }
+.pn .field { display: grid; gap: 6px; margin-block-end: 14px; }
+.pn .field > label { font-size: 12.5px; color: var(--pp-ink-2); }
+.pn .help { font-size: 12px; color: var(--pp-ink-3); }
+.pn form.inline { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- فیلترها ---------- */
+.pn-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-block-end: 18px; align-items: center; }
+.pn-filters a {
+  font-size: 13px; text-decoration: none; color: var(--pp-ink-2);
+  border: 1px solid var(--pp-line); border-radius: 999px; padding: 6px 14px;
+}
+.pn-filters a:hover { color: var(--pp-ink); border-color: var(--pp-line-strong); }
+.pn-filters a[aria-current] { background: var(--pp-ink); color: var(--pp-paper); border-color: var(--pp-ink); }
+.pn-filters form { display: flex; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
+
+/* ---------- صفحه‌بندی ---------- */
+.pn-pager { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding-block: 14px; }
+.pn-pager a, .pn-pager span {
+  font-size: 13px; border: 1px solid var(--pp-line); border-radius: 7px;
+  padding: 5px 12px; text-decoration: none; color: var(--pp-ink-2); direction: ltr;
+}
+.pn-pager .cur { background: var(--pp-ink); color: var(--pp-paper); border-color: var(--pp-ink); font-weight: 600; }
+
+/* ---------- کارت جزئیات کاربر ---------- */
+.pn-profile { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-block-end: 20px; }
+.pn-avatar {
+  width: 74px; height: 74px; border-radius: 50%; overflow: hidden; flex: none;
+  border: 1px solid var(--pp-line-strong); display: grid; place-items: center;
+  background: var(--pp-sage-tint); color: var(--pp-sage-strong); font-size: 24px; font-weight: 700;
+}
+.pn-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pn-profile-id h2 { margin: 0; font-size: 19px; }
+.pn-profile-id .meta { font-size: 12.5px; color: var(--pp-ink-2); display: flex; gap: 12px; flex-wrap: wrap; margin-block-start: 5px; }
+
+/* ---------- پرداخت‌ها (CRM) ---------- */
+.pn-tag.bad { color: #B93E1B; border-color: var(--pp-accent-strong); background: var(--pp-accent-tint); font-weight: 700; }
+.pn-tag.dup { color: #FFF8F2; background: #C0392B; border-color: #C0392B; font-weight: 700; }
+.pn .btn-approve { background: var(--pp-sage); color: #FFF8F2; border-color: var(--pp-sage); }
+.pn .btn-approve:hover { background: var(--pp-sage-strong); }
+.pn .btn-deny { color: var(--pp-accent-strong); border-color: var(--pp-accent); background: var(--pp-paper); }
+.pn .btn-deny:hover { background: var(--pp-accent-tint); }
+.pn-reject { display: inline-block; }
+.pn-reject > summary { list-style: none; cursor: pointer; }
+.pn-reject > summary::-webkit-details-marker { display: none; }
+.pn-reject[open] > summary { margin-block-end: 6px; }
+.pn-reject form.inline .input { min-width: 170px; }
+.pn-receipt-link { font-size: 16px; text-decoration: none; border: 1px solid var(--pp-line-strong); border-radius: var(--pp-radius-s); padding: 2px 7px; display: inline-block; }
+.pn-receipt-img {
+  display: block; max-width: 320px; max-height: 320px; width: auto; height: auto;
+  border: 1px solid var(--pp-line-strong); border-radius: var(--pp-radius-s);
+  margin-block: 8px; background: var(--pp-paper-2);
+}
+.pn-pay-filters .help { align-self: center; }
+
+/* ---------- نمودار SVG درآمد (سمت سرور، بدون جاوااسکریپت) ---------- */
+.pn-svg { display: block; width: 100%; height: auto; }
+.pn-svg .bar { fill: var(--pp-sage); }
+.pn-svg .bar:hover { fill: var(--pp-sage-strong); }
+.pn-svg .axis { stroke: var(--pp-line-strong); stroke-width: 1; }
+.pn-svg .lbl { fill: var(--pp-ink-3); font-size: 10px; text-anchor: middle; }
+.pn-svg .sub { fill: var(--pp-ink-3); font-size: 9px; text-anchor: middle; }
+
+/* ---------- خطای فیلد فرم ---------- */
+.pn .field .error { font-size: 12.5px; color: var(--pp-accent-strong); }
+.pn .field .error::before { content: '⚠ '; }
+
+/* ---------- فرم پرداخت حضوری: تعویض بخش‌ها فقط با radio و CSS ---------- */
+.pp-form { display: grid; gap: 14px; max-width: 640px; }
+.pp-radios { position: absolute; opacity: 0; pointer-events: none; }
+.pp-type { display: flex; gap: 8px; flex-wrap: wrap; }
+.pp-type label {
+  border: 1px solid var(--pp-line-strong); border-radius: 999px;
+  padding: 7px 20px; font-size: 13.5px; cursor: pointer; color: var(--pp-ink-2);
+  transition: color var(--pp-speed), background-color var(--pp-speed), border-color var(--pp-speed);
+}
+.pp-type label:hover { color: var(--pp-ink); border-color: var(--pp-ink); }
+#pp-pro:checked ~ * .pp-type label[for="pp-pro"],
+#pp-card:checked ~ * .pp-type label[for="pp-card"],
+#pp-other:checked ~ * .pp-type label[for="pp-other"] {
+  background: var(--pp-ink); color: var(--pp-paper); border-color: var(--pp-ink); font-weight: 600;
+}
+#pp-pro:focus-visible ~ * .pp-type label[for="pp-pro"],
+#pp-card:focus-visible ~ * .pp-type label[for="pp-card"],
+#pp-other:focus-visible ~ * .pp-type label[for="pp-other"] {
+  outline: 2px solid var(--pp-accent); outline-offset: 2px;
+}
+.pp-section { display: none; }
+#pp-pro:checked ~ .pp-only-pro,
+#pp-card:checked ~ .pp-only-card,
+#pp-other:checked ~ .pp-only-other { display: grid; gap: 14px; }
+
+/* ---------- موبایل ---------- */
+@media (max-width: 900px) {
+  .pn-shell { grid-template-columns: 1fr; }
+  .pn-side {
+    position: sticky; top: 0; z-index: 40; height: auto;
+    flex-direction: row; overflow-x: auto; align-items: center;
+    border-block-end: 1px solid var(--pp-line); border-inline-end: 0;
+    padding: 10px 12px; gap: 4px;
+  }
+  .pn-brand { padding: 0 8px; white-space: nowrap; }
+  .pn-nav { display: flex; gap: 2px; }
+  .pn-nav-label, .pn-side-foot { display: none; }
+  .pn-nav a { font-size: 13px; padding: 7px 10px; }
+  .pn-main { padding: 16px 12px 44px; }
+}

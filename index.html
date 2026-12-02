@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F3EE">
+  <title>پیوند — کارت چاپی‌ات، حالا یک صفحهٔ آنلاین هم دارد</title>
+  <meta name="description" content="با پیوند صفحهٔ شخصی فارسی‌ات را بساز و روی کارت NFC لمسش کن. همهٔ منابع روی سرور خودمان — سریع داخل ایران.">
+  <link rel="icon" href="/static/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/static/site.webmanifest">
+  <link rel="preload" href="/static/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+<link rel="preload" href="/static/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/static/css/base.css">
+  
+<link rel="stylesheet" href="/static/css/fonts.css">
+<link rel="stylesheet" href="/static/css/home.css?v=12">
+
+  <script src="/static/js/vendor/htmx.min.js" defer></script>
+  <script src="/static/js/app.js?v=12" defer></script>
+  <script src="/static/js/cursor.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+  
+  
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="پیوند">
+      <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.2 9.6a4.2 4.2 0 0 1 0 4.8M6.6 7.4a7.8 7.8 0 0 1 0 9.2M14.8 9.6a4.2 4.2 0 0 0 0 4.8M17.4 7.4a7.8 7.8 0 0 1 0 9.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+<span>پیوند</span>
+    </a>
+    <nav class="head-nav" aria-label="ناوبری اصلی">
+      <a href="#features">امکانات</a>
+      <a href="/themes/">تم‌ها</a>
+      <a href="#tutorials">آموزش‌ها</a>
+      <a href="/plans/">قیمت‌گذاری</a>
+      <a href="#faq">پرسش‌ها</a>
+    </nav>
+    <div class="head-auth">
+      
+        <a class="btn btn-ghost" href="/auth/login/">ورود</a>
+        <a class="btn btn-primary" href="/auth/signup/">ساخت صفحهٔ من</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="hero-kicker"><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(1.8 12 12)"><rect x="3.4" y="6.1" width="17.3" height="12.6" rx="2.4"/><path d="M3.6 9.4h16.9"/><path d="M7.1 14.2c.9-.4 1.8.5 1.4 1.4-.3.8-1.5 1-2 .2-.4-.6 0-1.4.6-1.6"/><path d="M13.2 13.4c1.7-.3 3.4.7 3.7 2.2"/></g></svg> کارت NFC + صفحهٔ شخصی فارسی</p>
+      <h1 class="hero-title">
+        <span class="hero-word">پیوند</span>
+        <span class="hero-sentence">کارتِ چاپی‌ات، حالا <em>یک صفحهٔ آنلاین هم</em> دارد.</span>
+      </h1>
+      <p class="hero-lead">
+        صفحهٔ اینستاگرامت، شمارهٔ مغازه، آخرین پادکست — همه توی یک کارت که با یک لمس باز می‌شود.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/auth/signup/">کارتم رو بساز</a>
+        <a class="btn btn-ghost btn-lg" href="/demo/">ببین چطور کار می‌کند</a>
+      </div>
+      <p class="hero-trust">
+        <span class="dot"></span> همه‌چیز روی سرور خودمان — بدون CDN خارجی، سریع داخل ایران.
+      </p>
+    </div>
+
+    <div class="hero-stage" aria-label="پیش‌نمایش کارت NFC">
+      <div class="phone-mock" id="phone-mock" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <span class="pm-avatar"></span>
+          <span class="pm-name">مهدیار</span>
+          <span class="pm-line"></span>
+          <span class="pm-btn"></span>
+          <span class="pm-btn"></span>
+          <span class="pm-btn pm-btn-accent"></span>
+        </div>
+      </div>
+      <div class="card-stage" id="card-stage" data-cursor-label="بچرخان">
+        <!-- نسخهٔ CSS سه‌بعدی — جایگزین WebGL روی دستگاه‌های ضعیف -->
+        <div class="card3d-fallback" id="card3d-fallback" role="button" tabindex="0" aria-label="چرخاندن کارت" data-cursor-label="بچرخان">
+          <div class="c3d-inner">
+            <div class="c3d-face c3d-front">
+              <span class="c3d-holo" aria-hidden="true"></span>
+              <span class="c3d-logo"><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.2 9.6a4.2 4.2 0 0 1 0 4.8M6.6 7.4a7.8 7.8 0 0 1 0 9.2M14.8 9.6a4.2 4.2 0 0 0 0 4.8M17.4 7.4a7.8 7.8 0 0 1 0 9.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+</span>
+              <span class="c3d-brand">پیوند</span>
+              <span class="c3d-latin" dir="ltr">PEYVAND</span>
+              <span class="c3d-waves">)))</span>
+            </div>
+            <div class="c3d-face c3d-back">
+              <span class="c3d-url ltr" dir="ltr">peyvand.ir/demo</span>
+              <span class="c3d-qr"><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 14h2.5v1M14 18h1v3M17.5 17.5h3v3h-3z"/></svg>
+</span>
+              <span class="c3d-hint">برای باز شدن، لمس کنید</span>
+            </div>
+          </div>
+        </div>
+        <canvas id="card3d-canvas" hidden></canvas>
+      </div>
+      <p class="stage-note">کارت را بچرخان — پشتش QR هست</p>
+      <svg class="card-doodle" aria-hidden="true" viewBox="0 0 170 90">
+        <path d="M148 44c2 16-8 30-24 32-15 2-27-6-28-19-1-14 10-25 25-26 13-1 22 6 24 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M124 63c-9 4-17 12-21 22m0 0-4-8m4 8 8-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="card-doodle-label" aria-hidden="true">همین کارت، لمس‌کارتی</span>
+    </div>
+  </section>
+
+  <!-- نوار نام‌های نمونه -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ltr" dir="ltr">peyvand.ir/demo</span><span class="tick-dot"></span><span class="ltr" dir="ltr">peyvand.ir/mina</span><span class="tick-dot"></span><span class="ltr" dir="ltr">peyvand.ir/roshan</span><span class="tick-dot"></span><span class="ltr" dir="ltr">peyvand.ir/sara</span><span class="tick-dot"></span>
+    </div>
+  </div>
+
+  <!-- ================= امکانات (شماره‌گذاری سردبیری) ================= -->
+  <section class="features wrap" id="features">
+    <header class="sec-head">
+      <h2>چرا پیوند؟</h2>
+      <p>چیزی که برای هر دو دنیای «کارت چاپی» و «صفحهٔ آنلاین» لازم دارید، یک‌جا.</p>
+    </header>
+
+    <ol class="feat-list" data-reveal>
+      <li class="feat">
+        <span class="feat-no">۰۱</span>
+        <div class="feat-body">
+          <h3><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-1.6 12 12)"><path d="M10.3 13.9a4.1 4.1 0 0 1 .1-5.8l2.6-2.7a4.05 4.05 0 0 1 5.8 5.6l-1.4 1.5"/><path d="M13.6 10.2a4.15 4.15 0 0 1-.1 5.7l-2.5 2.6a4.05 4.05 0 0 1-5.8-5.6l1.3-1.4"/></g></svg> صفحهٔ شخصی فارسی و راست‌چین</h3>
+          <p>صفحه‌ات چند دقیقه بعد از ثبت‌نام آماده است — بدون کد، بدون طراح. اسمش را خودت انتخاب می‌کنی.</p>
+        </div>
+      </li>
+      <li class="feat feat-flip">
+        <span class="feat-no">۰۲</span>
+        <div class="feat-body">
+          <h3><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(1.8 12 12)"><rect x="3.4" y="6.1" width="17.3" height="12.6" rx="2.4"/><path d="M3.6 9.4h16.9"/><path d="M7.1 14.2c.9-.4 1.8.5 1.4 1.4-.3.8-1.5 1-2 .2-.4-.6 0-1.4.6-1.6"/><path d="M13.2 13.4c1.7-.3 3.4.7 3.7 2.2"/></g></svg> کارت NFC واقعی</h3>
+          <p>کارت به اندازهٔ کارت بانکی است؛ ۸۵٫۶ در ۵۴ میلی‌متر، جیب‌خور. با لمس گوشی باز می‌شود.</p>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat-no">۰۳</span>
+        <div class="feat-body">
+          <h3><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(1.4 12 12)"><path d="M12 3.6a8.3 8.3 0 0 0-1.4 16.5c.3 0 .4-.2.4-.4v-1.5c-1.9.2-2.6-.9-2.6-.9-.5-.9-1.1-1.2-1.1-1.2-.8-.6.1-.6.1-.6.8.1 1.3.9 1.3.9.8 1.2 2 .9 2.5.7.1-.6.4-1.1.6-1.3-1.6-.2-3.1-.8-3.1-3.4 0-.9.4-1.5.9-2-.1-.3-.4-1.2.1-2 0 0 .7-.1 2.2.8a5.5 5.5 0 0 1 4.2 0c1.5-.9 2.2-.8 2.2-.8.5.8.2 1.7.1 2 .5.5.9 1.1.9 2 0 2.6-1.5 3.2-3.1 3.4.3.3.6.9.6 1.7v2.2c0 .2.1.4.4.4A8.3 8.3 0 0 0 12 3.6z"/></g></svg> استودیوی طراحی تم</h3>
+          <p>۳۸ تم آماده، و یک استودیو که با کشیدن و رها کردن کار می‌کند.</p>
+        </div>
+      </li>
+      <li class="feat feat-flip">
+        <span class="feat-no">۰۴</span>
+        <div class="feat-body">
+          <h3><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-2.2 12 12)"><path d="M4.2 12.1c1.4-2.6 4.3-4.4 7.7-4.4s6.4 1.8 7.8 4.4"/><path d="M4.2 12.2c1.5 2.5 4.4 4.2 7.8 4.2s6.2-1.7 7.7-4.2"/><circle cx="12.1" cy="12" r="1.9"/></g></svg> آمار واقعی، نه حدس</h3>
+          <p>می‌بینی چند نفر صفحه‌ات را باز کرده‌اند و روی کدام لینک زده‌اند — بدون هیچ ردیاب بیرونی.</p>
+        </div>
+      </li>
+      <li class="feat">
+        <span class="feat-no">۰۵</span>
+        <div class="feat-body">
+          <h3>موسیقی و افکت، اختیاری و سبک</h3>
+          <p>اگر گوشی‌ات قدیمی است، پشت کارت QR چاپ شده — همان کار را می‌کند.</p>
+        </div>
+      </li>
+      <li class="feat feat-flip">
+        <span class="feat-no">۰۶</span>
+        <div class="feat-body">
+          <h3><svg class="icon hand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-1.2 12 12)"><path d="M12 3.4 5.1 6v5.3c0 4 2.9 7.6 6.9 8.9 4-1.3 6.9-4.9 6.9-8.9V6z"/><path d="m8.9 11.9 2.1 2.2 4.2-4.6"/></g></svg> امنیت و نظارت جدی</h3>
+          <p>هر لینک قبل از انتشار بررسی می‌شود؛ لینک مشکوک روی صفحه‌ات نمی‌نشیند.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= گالری تم‌ها ================= -->
+  <section class="home-themes wrap" id="themes">
+    <header class="sec-head">
+      <h2>از قفسهٔ تم‌ها انتخاب کنید</h2>
+      <p>۳۸ تم آماده با چیدمان‌های مختلف تصویر و متن — بقیه را در <a href="/themes/">گالری تم‌ها</a> ببین.</p>
+    </header>
+    <div class="mini-grid">
+      
+        <a class="mini-wrap" href="/themes/#t38">
+          
+          <span class="mini-card" style="--m-bg:#f7f5f0;--m-accent:#8a6d3b;--m-text:#26241f">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier">رایگان</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">نامه</span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t37">
+          
+          <span class="mini-card" style="--m-bg:linear-gradient(135deg, #221530, #312043, #1b2e33);--m-accent:#2ec4b6;--m-text:#f6effa">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">اطلس <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap mini-featured" href="/themes/#t36">
+          
+          
+          <span class="mini-card mini-live" style="--m-bg:#121212;--m-accent:#ff6b35;--m-text:#f4f1ea;--m-font:&#x27;Cairo&#x27;, &#x27;Vazirmatn&#x27;, sans-serif">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id">
+                <span class="mini-live-name">زغالی</span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links">
+              <span class="mini-live-btn">تلگرام</span>
+              <span class="mini-live-btn is-accent">اینستاگرام</span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-live-chip" dir="ltr">NFC</span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">زغالی <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t35">
+          
+          <span class="mini-card" style="--m-bg:linear-gradient(155deg, #edf4ec, #ddebda);--m-accent:#4c8c3f;--m-text:#1e2a1d">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">سبزه <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t34">
+          
+          <span class="mini-card" style="--m-bg:radial-gradient(circle at 50% 30%, #3a1219, #1a0a0e);--m-accent:#e23e57;--m-text:#fbedee">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">یلدا <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t33">
+          
+          <span class="mini-card" style="--m-bg:#0b0916;--m-accent:#8b5cf6;--m-text:#efeafb">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">کهکشان <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t32">
+          
+          <span class="mini-card" style="--m-bg:#efe4ce;--m-accent:#96591f;--m-text:#3a2a16">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">نستعلیق <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+        <a class="mini-wrap" href="/themes/#t31">
+          
+          <span class="mini-card" style="--m-bg:linear-gradient(145deg, #eef1f4, #dce5ec);--m-accent:#3e7ca6;--m-text:#1d2b36">
+            <span class="mini-glow" aria-hidden="true"></span>
+            <span class="mini-card-top">
+              <span class="mini-avatar" aria-hidden="true"></span>
+              <span class="mini-id" aria-hidden="true">
+                <span class="mini-name"></span>
+                <span class="mini-handle"></span>
+              </span>
+              <span class="mini-tier is-pro">حرفه‌ای</span>
+            </span>
+            <span class="mini-links" aria-hidden="true">
+              <span class="mini-btn"></span>
+              <span class="mini-btn mini-btn-accent"></span>
+            </span>
+            <span class="mini-card-bottom">
+              <span class="mini-chip" aria-hidden="true"></span>
+              <span class="mini-waves" aria-hidden="true">)))</span>
+            </span>
+          </span>
+          
+          <span class="mini-caption">مروارید <b class="pro-tag">حرفه‌ای</b></span>
+        </a>
+      
+    </div>
+  </section>
+
+  <!-- ================= عکس واقعی ================= -->
+  <section class="home-photo wrap" aria-label="کارت پیوند در دست">
+    <figure class="photo-frame">
+      
+      <img class="photo-img" src="/static/img/card-cafe.jpg" alt="کارت پیوند در دست، روی میز کافه" loading="lazy" decoding="async" width="640" height="480" data-fallback>
+      <div class="photo-fallback" hidden>
+        <span class="stamp stamp-photo">جای عکس</span>
+        <p>اینجا عکس واقعی می‌نشیند: کارت روی میز کافه.<br>فعلاً جایش خالی است.</p>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ================= قیمت ================= -->
+  <section class="home-pricing wrap" id="pricing">
+    <div class="pricing-card">
+      <span class="holo-chip" aria-hidden="true"></span>
+      <div class="pricing-copy">
+        <h2>رایگان شروع کن، حرفه‌ای ادامه بده.</h2>
+        <p>طرح رایگان برای همیشه رایگان است — اما سقف لینک دارد و خط «ساخته‌شده با پیوند» را پایین صفحه نگه می‌دارد. اگر این خط را نمی‌خواهی، طرح حرفه‌ای است.</p>
+        <ul class="pricing-list">
+          <li><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m4.8 12.6 4.6 4.6L19.2 7.4"/></svg>
+ لینک نامحدود و لینک ویژه</li>
+          <li><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m4.8 12.6 4.6 4.6L19.2 7.4"/></svg>
+ همهٔ تم‌ها + استودیوی طراحی</li>
+          <li><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m4.8 12.6 4.6 4.6L19.2 7.4"/></svg>
+ حذف برندینگ و تاریخچهٔ ۹۰ روزه</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/plans/">دیدن قیمت‌ها</a>
+    </div>
+  </section>
+
+  <!-- ================= آموزش‌ها ================= -->
+  <section class="home-tutorials wrap" id="tutorials">
+    <header class="sec-head">
+      <h2>آموزش‌ها</h2>
+      <p>ویدیوهای کوتاه و تازه‌های پیوند — از ساخت صفحهٔ شخصی تا کارت NFC، قدم‌به‌قدم.</p>
+    </header>
+
+    
+    <div class="tut-grid">
+      
+      <article class="tut-card">
+        
+        <figure class="tut-video">
+          
+            <iframe src="https://www.aparat.com/video/video/embed/videohash/g9Rgf/vt/frame" title="آموزش: ساخت صفحهٔ شخصی در ۲ دقیقه" loading="lazy"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen></iframe>
+          
+        </figure>
+        
+        <div class="tut-body">
+          <span class="tut-kind">ویدیوی آموزشی</span>
+          <h3>آموزش: ساخت صفحهٔ شخصی در ۲ دقیقه</h3>
+          <p>ویدیوی کوتاه قدم‌به‌قدم — از ثبت‌نام تا انتشار صفحه.</p>
+          <span class="tut-date">۲۱ آبان ۱۴۰۵</span>
+        </div>
+      </article>
+      
+    </div>
+    
+  </section>
+
+  <!-- ================= پرسش‌های پرتکرار ================= -->
+  <section class="faq wrap" id="faq">
+    <header class="sec-head"><h2>پرسش‌های پرتکرار</h2></header>
+    <details class="faq-item">
+      <summary>کاربر بت (NFC) چیست و چطور کار می‌کند؟</summary>
+      <p>کارت پیوند یک تراشهٔ NFC دارد که نشانی صفحهٔ شما را در خود دارد. کافی است پشت گوشی اندروید یا آیفون (مدل‌های جدید) را به کارت نزدیک کنید؛ صفحهٔ شما در مرورگر باز می‌شود. برای گوشی‌های قدیمی، پشت کارت کد QR چاپ شده است.</p>
+    </details>
+    <details class="faq-item">
+      <summary>برای ساخت صفحه به کدنویسی نیاز دارم؟</summary>
+      <p>به هیچ عنوان. همه‌چیز با فرم‌های فارسی و استودیوی بصری انجام می‌شود؛ از انتخاب فونت و رنگ تا چیدمان دکمه‌ها. اگر هم خواستید، تم‌های آمادهٔ دیگران را با یک کلیک روی صفحهٔ خودتان اعمال کنید.</p>
+    </details>
+    <details class="faq-item">
+      <summary>درآمدی از صفحهٔ من می‌گیرید؟</summary>
+      <p>نه. طرح رایگان با نمایش یک خط کوچک «ساخته‌شده با پیوند» اداره می‌شود؛ با طرح حرفه‌ای همان خط هم برداشته می‌شود. هیچ تبلیغی روی صفحهٔ شما نمایش داده نمی‌شود.</p>
+    </details>
+    <details class="faq-item">
+      <summary>سرعت سایت از داخل ایران چطور است؟</summary>
+      <p>همهٔ فونت‌ها، آیکون‌ها و اسکریپت‌ها از سرور خودمان serve می‌شوند و هیچ درخواستی به سرویس‌های خارجی (CDN، فونت گوگل و…) ارسال نمی‌شود؛ همین یعنی بارگذاری سریع و بدون نقص حتی در شبکه‌های ضعیف.</p>
+    </details>
+    <details class="faq-item">
+      <summary>می‌توانم صفحه‌ام را با کد QR هم به اشتراک بگذارم؟</summary>
+      <p>بله؛ هر صفحه به‌صورت خودکار یک کد QR اختصاصی دارد که می‌توانید به‌صورت تصویر بردارید (SVG) یا دانلود کنید (PNG) و روی کارت ویزیت، بنر یا شبکه‌های اجتماعی بگذارید.</p>
+    </details>
+    <details class="faq-item">
+      <summary>اگر پیوند تعطیل شود، کارتم چه می‌شود؟</summary>
+      <p>کارت روی یک دامنهٔ یدکی هم کار می‌کند و ما قبل از هر تغییری اطلاع می‌دهیم. کارت فیزیکی مال توست؛ چیپش را با هر نشانی دیگری می‌شود بازنویسی کرد.</p>
+    </details>
+    <details class="faq-item">
+      <summary>اگر اشتراک حرفه‌ای را تمدید نکنم؟</summary>
+      <p>صفحه‌ات رایگان می‌ماند، فقط امکانات حرفه‌ای و تم اختصاصی خاموش می‌شود. لینک‌ها و کارت پاک نمی‌شوند.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="dark-band">
+  <div class="wrap band-row">
+    <div class="band-copy">
+      <p class="band-sign">ساخته‌شده در تهران، با چای زیاد.</p>
+      <p class="band-legal">پیوند — صفحهٔ شخصی فارسی و کارت NFC</p>
+    </div>
+    <nav class="band-nav" aria-label="پیوندهای پانویس">
+      <a href="/themes/">تم‌ها</a>
+      <a href="/plans/">قیمت‌گذاری</a>
+      <a href="/changelog/">چه چیزی تازه است</a>
+      <a href="/auth/login/">ورود</a>
+    </nav>
+  </div>
+</footer>
+
+
+  <div class="toast-region" aria-live="polite"></div>
+  
+<script src="/static/js/card3d.js" defer data-three="/static/js/vendor/three.min.js"></script>
+
+</body>
+</html>
